@@ -1,0 +1,13 @@
+.DS_Store
+lights.log
+*.bak
+__pycache__/
+
+# Show data stays local only
+shows/*
+!shows/.gitkeep
+Backups/
+
+# Local runtime state (current show, saved looks)
+settings.json
+looks.json
