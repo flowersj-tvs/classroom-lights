@@ -1,0 +1,1713 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Classroom Lights</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #0c0f14;
+  color: #f1f3f8;
+  font:
+    15px/1.4 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  --mint: #72edb2;
+  --gold: #ffcf73;
+  --mut: #a3aec0;
+  --line: #303744;
+  --panel: #171c25;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  min-width: 0;
+}
+button,
+select,
+input:not([type="range"]) {
+  background: #242b37;
+  border: 1px solid #384150;
+  border-radius: 9px;
+  padding: 9px 13px;
+}
+button {
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.15s;
+}
+button:hover:enabled {
+  background: #374254;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #a6cbff;
+}
+button:disabled {
+  opacity: 0.43;
+  cursor: default;
+}
+button:active:enabled {
+  transform: translateY(1px);
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 18px;
+  letter-spacing: -0.6px;
+}
+h2 {
+  font-size: 21px;
+  letter-spacing: -0.5px;
+}
+h3 {
+  font-size: 16px;
+}
+small,
+.mut {
+  color: var(--mut);
+  font-size: 13px;
+}
+.cap,
+small.tag {
+  font:
+    700 11px/1.4 ui-monospace,
+    Menlo,
+    monospace;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+.row,
+header,
+nav,
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.wrap {
+  flex-wrap: wrap;
+}
+.spread {
+  justify-content: space-between;
+}
+.push {
+  margin-left: auto;
+}
+.bar {
+  font-size: 12px;
+  color: #c3cddd;
+  padding: 6px 2.3%;
+  background: #202634;
+  flex-wrap: wrap;
+}
+.bar button {
+  font-size: 12px;
+  padding: 5px 10px;
+}
+.bar b {
+  color: #c9bdff;
+}
+header {
+  padding: 13px 2.3%;
+  border-bottom: 1px solid var(--line);
+  background: #12161e;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+}
+nav {
+  border-radius: 11px;
+  background: #090c11;
+  padding: 4px;
+  gap: 2px;
+}
+nav button {
+  background: none;
+  border: 0;
+  color: var(--mut);
+  font-size: 14px;
+}
+nav .active,
+nav .active:hover:enabled {
+  background: #30394a;
+  color: #fff;
+  box-shadow: 0 1px 4px #0007;
+}
+.master {
+  font-size: 13px;
+  gap: 6px;
+  margin-left: auto;
+}
+.master input {
+  width: 95px;
+}
+.bo {
+  background: #311e26;
+  color: #ffa0a4;
+  border-color: #733742;
+}
+.bo.on,
+.bo.on:hover:enabled {
+  background: #ff686e;
+  color: #200606;
+}
+.logo {
+  width: 33px;
+  height: 33px;
+}
+main {
+  width: 96%;
+  max-width: 1450px;
+  margin: 0 auto 30px;
+  container-type: inline-size;
+}
+.title {
+  padding: 17px 0;
+}
+.title .cap {
+  color: var(--mut);
+}
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  overflow: hidden;
+}
+.pad {
+  padding: 17px;
+}
+.grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.hero {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr 1.4fr 0.65fr;
+  margin-bottom: 14px;
+}
+.live,
+.next {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+.live {
+  background: linear-gradient(130deg, #17332d, #141f24);
+  border-color: #285548;
+}
+.next {
+  background: linear-gradient(130deg, #352b1d, #211f21);
+  border-color: #685131;
+}
+.live .cap,
+.green {
+  color: var(--mint);
+}
+.next .cap,
+.gold {
+  color: var(--gold);
+}
+.hero h2 {
+  font-size: clamp(21px, 2.3cqw, 34px);
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+.next p {
+  font-size: clamp(16px, 1.7cqw, 24px);
+  overflow-wrap: anywhere;
+}
+.next p b {
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+.stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #090c12;
+  margin-top: auto;
+}
+.stage svg {
+  display: block;
+  width: 100%;
+  height: clamp(90px, 10cqw, 144px);
+}
+.stage.big svg {
+  height: clamp(125px, 17cqw, 215px);
+}
+.stage.big {
+  margin-bottom: 14px;
+}
+.stage .overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #010205eb;
+  color: #ff868b;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.primary,
+.go {
+  background: var(--mint);
+  color: #092418;
+  border: 0;
+}
+.primary:hover:enabled,
+.go:hover:enabled {
+  background: #9bffd1;
+}
+.go {
+  min-height: 110px;
+  flex: 1;
+  font-size: clamp(42px, 5cqw, 78px);
+  letter-spacing: -2px;
+  font-weight: 800;
+  border-radius: 15px;
+}
+.go span {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+.transport button:not(.go) {
+  min-height: 48px;
+}
+.strip {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 15px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.strip button {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+.meter {
+  height: 5px;
+  background: #39414e;
+  flex: 1;
+  min-width: 50px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.meter div {
+  background: var(--mint);
+  height: 100%;
+}
+.listhead {
+  padding: 13px 16px;
+}
+.list {
+  max-height: max(245px, calc(100vh - 557px));
+  overflow: auto;
+  scrollbar-color: #495262 transparent;
+}
+.cue {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 36px 60px minmax(130px, 1fr) 105px 55px 130px;
+  gap: 10px;
+  text-align: left;
+  width: 100%;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  border-top: 1px solid var(--line);
+  padding: 12px 16px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.cue b,
+.cue small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.cue.islive {
+  background: #19352e;
+  box-shadow: inset 4px 0 var(--mint);
+}
+.cue.isnext {
+  background: #3b3020;
+  box-shadow: inset 4px 0 var(--gold);
+}
+.num {
+  font:
+    600 15px Menlo,
+    monospace;
+  color: #c3cddd;
+}
+.dots {
+  display: flex;
+  gap: 4px;
+}
+.dots i {
+  width: 28px;
+  height: 15px;
+  border-radius: 5px;
+  border: 1px solid #ffffff24;
+}
+.sound {
+  color: #bdc5ff;
+  font-size: 13px;
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(230px, 32%) 1fr;
+  gap: 15px;
+  align-items: start;
+}
+.split aside {
+  position: sticky;
+  top: 10px;
+}
+.split .list {
+  max-height: calc(100vh - 275px);
+  min-height: 210px;
+}
+.split .cue {
+  grid-template-columns: 28px 1fr 40px;
+  padding: 11px;
+}
+.chosen {
+  background: #28354a;
+  box-shadow: inset 4px 0 #a5bcff;
+}
+.field {
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--mut);
+  flex: 1;
+  min-width: 0;
+}
+.field input,
+.field select {
+  color: white;
+  width: 100%;
+  font-size: 15px;
+  background: #0e131b;
+}
+.looks {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.looks button {
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sw {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid #ffffff40;
+  display: inline-block;
+}
+.zone {
+  padding: 14px;
+}
+.fixture {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin-top: 12px;
+}
+.slide {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  margin: 8px 0;
+}
+.slide span {
+  width: 52px;
+  color: #bdc6d3;
+}
+input[type="range"] {
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--t, var(--mint));
+  height: 23px;
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+}
+output {
+  font-variant-numeric: tabular-nums;
+  width: 39px;
+  text-align: right;
+}
+summary {
+  cursor: pointer;
+  color: #b7c2d6;
+  font-size: 13px;
+  margin-top: 9px;
+}
+details[open] summary {
+  color: white;
+}
+.aud {
+  text-align: center;
+  padding: 10px;
+  color: #8997ac;
+}
+#notice {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #e4ecfb;
+  color: #111829;
+  padding: 10px 18px;
+  border-radius: 10px;
+  box-shadow: 0 4px 24px #0008;
+  z-index: 10;
+  pointer-events: none;
+}
+#notice:empty,
+[hidden] {
+  display: none !important;
+}
+.editbar {
+  padding: 12px 0;
+}
+.linked {
+  color: #c0ccff;
+}
+.mini {
+  font-size: 13px;
+  padding: 7px 10px;
+}
+@container (max-width:900px) {
+  .hero {
+    grid-template-columns: 1fr 1.28fr;
+  }
+  .transport {
+    grid-column: 1/-1;
+    flex-direction: row-reverse;
+  }
+  .go {
+    min-height: 72px;
+    font-size: 33px;
+  }
+  .cue {
+    grid-template-columns: 27px 52px 1fr 50px 95px;
+  }
+  .cue .dots {
+    display: none;
+  }
+  .grid {
+    gap: 7px;
+  }
+  .zone {
+    padding: 10px;
+  }
+  .slide {
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+  .slide span {
+    flex: 1;
+  }
+  .slide input {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .split {
+    grid-template-columns: 210px 1fr;
+  }
+  .split .grid {
+    grid-template-columns: 1fr;
+  }
+  .split .slide {
+    flex-wrap: nowrap;
+  }
+  .split .slide input {
+    order: 0;
+    flex-basis: 0;
+  }
+  .split .slide span {
+    flex: none;
+  }
+}
+@container (max-width:650px) {
+  .split {
+    display: block;
+  }
+  .split aside {
+    position: static;
+    margin-bottom: 10px;
+  }
+  .split .list {
+    max-height: 185px;
+    min-height: 0;
+  }
+  .title {
+    flex-wrap: wrap;
+  }
+  .hero {
+    gap: 8px;
+  }
+  .live,
+  .next {
+    padding: 12px;
+  }
+  .cue {
+    padding: 10px;
+    gap: 6px;
+    grid-template-columns: 25px 47px 1fr 38px;
+  }
+  .cue .sound {
+    grid-column: 3/-1;
+  }
+  .sound:empty {
+    display: none;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .slide {
+    flex-wrap: nowrap;
+  }
+  .slide input {
+    order: 0;
+    flex-basis: 0;
+  }
+  .slide span {
+    flex: none;
+  }
+  .strip {
+    gap: 8px;
+  }
+  .title small {
+    display: none;
+  }
+  .editbar {
+    flex-wrap: wrap;
+  }
+}
+@container (max-width:460px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+  }
+  .hero .stage {
+    display: none;
+  }
+  .live {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .live h2 {
+    font-size: 18px;
+  }
+  .live small {
+    display: none;
+  }
+  .transport button {
+    padding: 6px 10px;
+  }
+  .strip .meter {
+    display: none;
+  }
+  .cue small {
+    font-size: 12px;
+  }
+}
+@media (max-width: 950px) {
+  header {
+    gap: 9px;
+    padding: 10px 2%;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+  }
+  nav button {
+    flex: 1;
+    padding: 8px 4px;
+  }
+  .bar .detail {
+    display: none;
+  }
+  .master input {
+    width: 70px;
+  }
+}
+@media (max-width: 550px) {
+  .master {
+    order: 2;
+    width: 100%;
+  }
+  .master input {
+    width: 100%;
+  }
+  .bo {
+    margin-left: auto;
+  }
+  h1 {
+    font-size: 16px;
+  }
+  .bar {
+    gap: 6px;
+  }
+  .bar button {
+    padding: 5px;
+  }
+  .logo {
+    width: 25px;
+  }
+  .bar .push {
+    margin-left: auto;
+  }
+}
+</style>
+<div class=bar><b id=connection>Connecting…</b><span id=warning class=gold></span><div id=sndbar class="row wrap push"></div></div>
+<style>
+header {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+}
+.shows {
+  margin-bottom: 12px;
+}
+select {
+  max-width: 100%;
+}
+.stack,
+.sound,
+.title h2 {
+  overflow-wrap: anywhere;
+}
+.looks {
+  margin-top: 8px;
+}
+#warning:empty {
+  display: none;
+}
+.previewpair > div {
+  min-width: 0;
+}
+.previewpair .stage {
+  display: grid;
+  place-items: center;
+  min-height: 86px;
+}
+.previewpair svg {
+  width: 100%;
+}
+.split .list {
+  max-height: calc(100vh - 325px);
+}
+@media (max-width: 700px) {
+  header {
+    position: static;
+  }
+}
+</style>
+<div id=app><header><div class=row><svg class=logo viewBox="0 0 36 36"><path fill="#ffc26b" d="M2 4h9l15 28H3L15 13Z"/><path fill="#89aaff" opacity=".9" d="M34 4h-9L10 32h23L21 13Z"/><path fill="#fff0ca" d="m18 17 8 15H10Z"/></svg><h1>Classroom Lights</h1></div><nav></nav><label class="row master">Master <input type=range id=master value=100 oninput="masterLevel=+this.value;paint();post('master',{value:byte(masterLevel)},'master')"><output id=mo>100%</output></label><button class=bo id=bo onclick="dark=!dark;paint();post('blackout',{on:dark})">Blackout</button></header><main></main></div>
+<style>
+.cueWrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 42px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+}
+.split .cueWrap .cue {
+  grid-template-columns: 23px minmax(0, 1fr) auto;
+  border: 0;
+  gap: 5px;
+  padding: 10px 6px;
+}
+.trash {
+  padding: 0;
+  width: 38px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  color: #ffa6ad;
+  background: transparent;
+  border: none;
+}
+.trash:hover:enabled {
+  background: #562934;
+}
+dialog {
+  background: #181f2a;
+  color: #fff;
+  border: 1px solid #485364;
+  border-radius: 16px;
+  padding: 23px;
+  width: min(400px, 90vw);
+  overflow-wrap: anywhere;
+}
+dialog::backdrop {
+  background: #050810bc;
+}
+dialog p {
+  margin: 14px 0 20px;
+  color: #ccd5e6;
+}
+#confirmDelete {
+  background: #ff9098;
+  color: #30131a;
+}
+.stage.big svg {
+  height: clamp(120px, 22cqw, 300px);
+}
+</style>
+<dialog id="removeCue" aria-labelledby="question" aria-describedby="consequence"><h2 id=question></h2><p id=consequence>Remove this cue from the show? The stage won’t change. You can undo this in Program.</p><div class="row wrap" style="justify-content:flex-end"><button autofocus onclick="$('#removeCue').close()">Cancel</button><button id=confirmDelete onclick="deleteCue()">Delete cue</button></div></dialog>
+<style>
+.colorDot {
+  width: 31px;
+  height: 31px;
+  border: 2px solid #ffffffab;
+  box-shadow: 0 0 0 3px #0d1119;
+  padding: 0;
+  position: relative;
+  cursor: pointer;
+}
+.colorDot:before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+}
+.colorDot:hover {
+  outline: 2px solid #b0c3ff;
+  outline-offset: 3px;
+}
+.colorDot:after {
+  content: "+";
+  position: absolute;
+  bottom: -4px;
+  right: -6px;
+  background: #3b475b;
+  border-radius: 50%;
+  width: 14px;
+  height: 14px;
+  line-height: 13px;
+  font-size: 13px;
+  color: white;
+  border: 1px solid #12151e;
+}
+#colors {
+  width: min(405px, 95vw);
+  padding: 17px;
+  margin: auto auto 3vh;
+  max-height: 94dvh;
+  box-shadow: 0 16px 55px #000a;
+}
+#colors::backdrop {
+  background: #03070f48;
+}
+#colors h2 {
+  font-size: 18px;
+}
+#palette {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  margin: 12px 0;
+}
+#palette button {
+  font-size: 12px;
+  padding: 5px 1px;
+  border-color: transparent;
+}
+#palette button[aria-pressed="true"] {
+  border-color: #fff;
+}
+#palette i {
+  display: block;
+  height: 16px;
+  margin: 0 4px 3px;
+  border-radius: 4px;
+}
+#field {
+  position: relative;
+  height: clamp(78px, 15vh, 160px);
+  background: linear-gradient(transparent, black), linear-gradient(90deg, white, transparent);
+  border-radius: 7px;
+  touch-action: none;
+  cursor: crosshair;
+  outline-offset: 3px;
+}
+#point {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow:
+    0 0 0 1px #0009,
+    0 1px 4px #0007;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+#hue {
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: 10px;
+  height: 16px;
+  margin: 13px 0;
+  background: linear-gradient(90deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+}
+#hue::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 23px;
+  border: 2px solid white;
+  background: #0004;
+  border-radius: 5px;
+  box-shadow: 0 0 3px black;
+}
+#hue::-moz-range-thumb {
+  width: 10px;
+  height: 20px;
+  border: 2px solid white;
+  background: #0004;
+}
+#sample {
+  width: 35px;
+  height: 26px;
+  border-radius: 7px;
+  border: 1px solid #ffffff66;
+}
+#mixRead {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+#colors footer {
+  margin-top: 12px;
+}
+#colors small {
+  display: block;
+  font-size: 12px;
+}
+</style>
+<dialog id=colors aria-labelledby=pickTitle><div class="row spread"><h2 id=pickTitle>Pick a color</h2><div id=sample></div></div><div id=palette></div><div id=field tabindex=0 role=group aria-label="Color shade. Left and right change saturation, up and down change brightness."><span id=point></span></div><input type=range id=hue min=0 max=360 aria-label="Hue" oninput="hueDeg=+this.value;mixHSV()"><div id=mixRead></div><small>Preview only until Use color. White resets to 0%; level stays the same.</small><footer class="row spread"><button onclick="closeColor(false)">Cancel</button><button class=primary onclick="closeColor(true)">Use color</button></footer></dialog>
+<div id=notice role=status></div><script>
+const $ = (s) => document.querySelector(s),
+  clone = (o) => JSON.parse(JSON.stringify(o)),
+  esc = (t) =>
+    String(t)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;"),
+  num = (i) => String(i + 1).padStart(2, "0"),
+  zones = ["Stage Right", "Center", "Stage Left"];
+// Server values are DMX bytes; percentages are for display and individual edits only.
+const keys = ["dim", "r", "g", "b", "w"],
+  pct = (v) => Math.round((v * 100) / 255),
+  byte = (v) => Math.round((v * 255) / 100);
+let S,
+  cues = [],
+  live = -1,
+  next = -1,
+  sel = 0,
+  stage,
+  mode = "Design",
+  masterLevel,
+  dark,
+  timer,
+  temp = false,
+  fadeLooks = true,
+  dirty = false;
+let signature = "",
+  pending = 0,
+  epoch = 0,
+  queue = Promise.resolve(),
+  offline = true,
+  lastGo = -Infinity,
+  firing = false;
+const flash = say,
+  nextCue = () => cues[next],
+  lookNames = () => S.builtin.concat(S.custom);
+function levels(o) {
+  return o.lights
+    ? { fx: o.lights.map((f) => keys.map((k) => pct(f[k]))), areas: zones.map((z) => pct(o.areas[z])) }
+    : null;
+}
+function status(text) {
+  $("#connection").textContent = text;
+  $("#connection").className = S?.connected && !S.dry_run && !offline ? "green" : "gold";
+}
+function accept(s) {
+  const different = S && S.show.id !== s.show.id,
+    selected = different ? null : cues[sel]?.id;
+  if (different) {
+    stopAll(0.5);
+    stopTest();
+    sel = 0;
+    dirty = false;
+    document.querySelectorAll("dialog[open]").forEach((d) => d.close());
+  }
+  S = s;
+  offline = false;
+  status(
+    s.dry_run
+      ? "Practice · No DMX"
+      : s.connected
+        ? "Connected · " + s.device
+        : "ENTTEC not found · retrying",
+  );
+  $("#warning").textContent = [s.show.rig_warning, ...s.show.problems].filter(Boolean).join(" · ");
+  let sig = JSON.stringify([s.show, s.sounds, s.swatches, s.can_undo, mode === "Run Show" && s.manual]);
+  stage = levels(s);
+  dark = s.blackout;
+  masterLevel = pct(s.master);
+  temp = s.manual;
+  if (signature !== sig) {
+    signature = sig;
+    cues = s.show.cues.map((c) => ({
+      ...c,
+      name: c.label,
+      note: c.notes,
+      time: c.fade,
+      look: levels(c),
+    }));
+    live = cues.findIndex((c) => c.id === s.show.live);
+    next = cues.findIndex((c) => c.id === s.show.next);
+    let index = cues.findIndex((c) => c.id === selected);
+    sel = index >= 0 ? index : Math.max(0, Math.min(sel, cues.length - 1));
+    draw();
+    warm();
+  } else syncLevels();
+}
+function syncLevels() {
+  $("#master").value = masterLevel;
+  document.querySelectorAll("[data-slider]").forEach((el) => {
+    let [i, k] = el.dataset.slider.split(",").map(Number);
+    let v =
+      i === -2
+        ? stage.fx.every((f) => f[k] === stage.fx[0][k])
+          ? stage.fx[0][k]
+          : null
+        : i === -1
+          ? stage.areas[k]
+          : stage.fx[i][k];
+    el.value = v ?? 0;
+    el.nextElementSibling.value = v === null ? "mix" : v + "%";
+  });
+  paint();
+  meter();
+}
+function meter() {
+  if (!$("#progress")) return;
+  const {progress, remaining} = S.fade_status;
+  $("#progress").style.width = `${progress * 100}%`;
+  $("#fadeText").textContent = S.fading ? `Fade ${remaining.toFixed(1)}s` : "Ready";
+}
+async function poll() {
+  try {
+    if (!pending && !$("#colors").open) {
+      let token = epoch,
+        r = await fetch("/api/state", { cache: "no-store", signal: AbortSignal.timeout(4000) }),
+        s = await r.json();
+      if (token === epoch && !pending && !$("#colors").open) accept(s);
+    }
+  } catch (e) {
+    offline = true;
+    status("App offline · reopen Classroom Lights");
+  } finally {
+    setTimeout(poll, S?.fading ? 90 : 650);
+  }
+}
+// Serialize writes, coalescing adjacent changes to the same slider. Never retry a GO.
+let tail = null;
+function post(path, body = {}, key = "", file = null) {
+  if (key && tail?.key === key && !tail.started) {
+    tail.body = body;
+    return tail.promise;
+  }
+  let job = { body, key, show: S.show.id };
+  tail = job;
+  pending++;
+  epoch++;
+  job.promise = queue = queue.then(async () => {
+    job.started = true;
+    try {
+      if (job.show !== S.show.id) throw Error("Show changed");
+      let r = await fetch("/api/" + path, {
+          method: "POST",
+          body: file || JSON.stringify({ ...job.body, show_id: job.show }),
+          signal: AbortSignal.timeout(file ? 120000 : 6000),
+        }),
+        s = await r.json();
+      if (!r.ok || !s.show) throw Error(s.error || "Command failed");
+      if (!key || pending === 1) {
+        if (!$("#colors").open) accept(s);
+      }
+      return s;
+    } catch (e) {
+      say(e.message);
+      return null;
+    } finally {
+      pending--;
+    }
+  });
+  return job.promise;
+}
+function tweak(i, k, el) {
+  let value = byte(+el.value);
+  el.nextElementSibling.value = el.value + "%";
+  if (i === -2) stage.fx.forEach((f) => (f[k] = +el.value));
+  else (i === -1 ? stage.areas : stage.fx[i])[k] = +el.value;
+  paint();
+  post(
+    i === -2 ? "all" : i === -1 ? "area" : "light",
+    { light: i, key: keys[k], area: zones[k], value },
+    `${i}:${k}`,
+  );
+}
+function pick(i) {
+  if (mode === "Program") {
+    if (!discard()) return;
+    stopTest();
+    sel = i;
+    draw();
+  } else post("cue/standby", { id: cues[i].id });
+}
+function topShow() {
+  post("reset");
+}
+async function go() {
+  let c = cues[next],
+    now = performance.now();
+  if (!c || offline || firing || now - lastGo < 300 || mode !== "Run Show") return;
+  lastGo = now;
+  firing = true;
+  try {
+    playCue(c);
+    await post("go", { id: c.id });
+  } finally {
+    firing = false;
+  }
+}
+function back() {
+  if (live > 0 && !firing) post("back");
+}
+function stop() {
+  stopAll(0.5);
+  stopTest();
+}
+function soundLabel(c) {
+  return c.sound
+    ? (S.sounds.includes(c.sound) ? "♫ " : "⚠ Missing: ") +
+        esc(c.sound.split("/").pop()) +
+        (c.loop ? " ↻" : "")
+    : c.stop_others
+      ? "Fade audio"
+      : "";
+}
+function shows() {
+  return `<details class=shows><summary>Manage shows · ${esc(S.show.folder)}</summary><div class="row wrap editbar"><select aria-label="Select show" onchange="switchShow(this)">${S.show.list.map((x) => `<option value="${esc(x.id)}" ${x.id === S.show.id ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select><button onclick="nameShow('new')">New show</button><button onclick="nameShow('rename')">Rename</button><button onclick="archive()">Delete show</button></div></details>`;
+}
+function switchShow(el) {
+  if (!discard()) {
+    el.value = S.show.id;
+    return;
+  }
+  post("show/select", { id: el.value });
+}
+function nameShow(op) {
+  if (!discard()) return;
+  let name = prompt("Show name", op === "new" ? "" : S.show.name);
+  if (name?.trim()) post("show/" + op, { name });
+}
+function archive() {
+  if (confirm(`Move ${S.show.name}, including cues and sounds, to shows/Archive?`))
+    post("show/delete", { id: S.show.id });
+}
+function discard() {
+  if (dirty && !confirm("Discard unsaved cue details?")) return false;
+  dirty = false;
+  return true;
+}
+function change(m) {
+  if (!discard()) return;
+  stopTest();
+  mode = m;
+  draw();
+  window.scrollTo(0, 0);
+}
+function askDelete(i) {
+  let d = $("#removeCue");
+  d.dataset.id = cues[i].id;
+  $("#question").textContent = "Delete cue " + num(i) + " · " + (cues[i].name || "Untitled") + "?";
+  d.showModal();
+}
+async function deleteCue() {
+  let d = $("#removeCue");
+  d.close();
+  if (mode === "Program" && (await post("cue/delete", { id: d.dataset.id })))
+    say("Cue deleted · Undo available");
+}
+async function undo() {
+  if (discard() && (await post("cue/undo"))) say("Edit undone · stage unchanged");
+}
+function sources() {
+  return (
+    `<option value="stage">Stage now</option><option value="none">Sound only</option>` +
+    lookNames()
+      .map((n) => `<option value="${esc(n)}">${esc(n)}</option>`)
+      .join("")
+  );
+}
+function addOptions() {
+  return `<details><summary>More cue options</summary><div class="row wrap editbar"><select id=src aria-label="Lighting source">${sources()}</select><select id=where aria-label="Insert cue"><option value=end>At end</option><option value=after>After live</option></select><button onclick="addCue(true)">Add cue</button></div></details>`;
+}
+async function addCue(options = false) {
+  if (!discard()) return;
+  let s = await post("cue/add", {
+    from: options ? $("#src").value : "stage",
+    where: options ? $("#where").value : "end",
+  });
+  if (s) {
+    sel = cues.findIndex((c) => c.id === s.added);
+    change("Program");
+    $("#name")?.focus();
+  }
+}
+function soundOptions(c) {
+  let names = ["", ...S.sounds];
+  if (c.sound && !names.includes(c.sound)) names.push(c.sound);
+  return names
+    .map(
+      (n) =>
+        `<option value="${esc(n)}" ${c.sound === n ? "selected" : ""}>${esc(n || "None")}${n && !S.sounds.includes(n) ? " (missing!)" : ""}</option>`,
+    )
+    .join("");
+}
+function soundControls(c) {
+  return `<details><summary>Sound controls · upload, volume and loop</summary><div class=stack><input type=file aria-label="Add a sound file" accept="audio/*" onchange="uploadSound(this.files[0])"><label class=slide>Volume<input type=range id=volume value=${c.volume} oninput="this.nextElementSibling.value=this.value+'%';if(testA)testA.volume=this.value/100"><output>${c.volume}%</output></label><div class="row wrap"><label><input type=checkbox id=loop ${c.loop ? "checked" : ""}> Loop</label><label><input type=checkbox id=others ${c.stop_others ? "checked" : ""}> Fade other sounds</label><button id=ed_play onclick="testA?stopTest():testSound($('#sound').value,+$('#volume').value)">▶ Test</button></div></div></details>`;
+}
+async function uploadSound(f) {
+  if (!f) return;
+  if (f.size > 500 * 1024 * 1024) return say("File exceeds 500 MB");
+  if (S.sounds.includes("sound/" + f.name) && !confirm("Replace " + f.name + "?")) return;
+  let id = cues[sel].id;
+  let s = await post("upload?name=" + encodeURIComponent(f.name), {}, "", f);
+  if (s?.uploaded && cues[sel]?.id === id && $("#sound")) {
+    if (!Array.from($("#sound").options).some((o) => o.value === s.uploaded))
+      $("#sound").add(new Option(s.uploaded, s.uploaded));
+    $("#sound").value = s.uploaded;
+    dirty = true;
+    say("Added · Save details to attach sound");
+  }
+}
+function details() {
+  return {
+    label: $("#name").value,
+    notes: $("#note").value,
+    fade: $("#seconds").value,
+    sound: $("#sound").value,
+    volume: +$("#volume").value,
+    loop: $("#loop").checked,
+    stop_others: $("#others").checked,
+  };
+}
+function fillDraft(d) {
+  for (let [k, v] of Object.entries({
+    name: d.label,
+    note: d.notes,
+    seconds: d.fade,
+    sound: d.sound,
+    volume: d.volume,
+  }))
+    $("#" + k).value = v;
+  $("#loop").checked = d.loop;
+  $("#others").checked = d.stop_others;
+  $("#volume").nextElementSibling.value = d.volume + "%";
+}
+async function saveDetails() {
+  let id = cues[sel].id,
+    d = details();
+  let s = await post("cue/update", { id, ...d });
+  if (s && cues[sel]?.id === id && $("#name")) {
+    dirty = false;
+    draw();
+    say("Cue details saved");
+  }
+}
+function preview() {
+  post("cue/preview", { id: cues[sel].id });
+}
+async function record(src = "stage") {
+  if (src === "none" && !confirm("Remove lighting from this cue?")) return;
+  if (await post("cue/update", { id: cues[sel].id, lights_from: src })) say("Cue lighting saved");
+}
+function move(dir) {
+  post("cue/move", { id: cues[sel].id, dir });
+}
+function looks() {
+  return `<label class="row"><input type=checkbox ${fadeLooks ? "checked" : ""} onchange="fadeLooks=this.checked">Fade looks · 1.5s</label><div class=looks>${lookNames()
+    .map((n, i) => {
+      let colors = (S.swatches[n] || []).map((f) => `rgb(${f.r},${f.g},${f.b})`);
+      return `<button onclick="preset(${i})"><i class=sw style="background:linear-gradient(115deg,${colors[0]} 49%,${colors[1]} 50%)"></i>${esc(n === "Blackout" ? "All lights out" : n)}</button>${S.custom.includes(n) ? `<button title="Delete saved look" onclick="delLook(${i})">×</button>` : ""}`;
+    })
+    .join("")}<button onclick="saveLook()">＋ Save look</button></div>`;
+}
+function preset(i) {
+  post("look", { name: lookNames()[i], fade: fadeLooks ? 1.5 : 0 });
+}
+function saveLook() {
+  let name = prompt("Name this look")?.trim();
+  if (name && (!S.custom.includes(name) || confirm("Replace " + name + "?"))) post("save", { name });
+}
+function delLook(i) {
+  let name = lookNames()[i];
+  if (confirm("Delete look " + name + "? Saved cues will not change.")) post("delete", { name });
+}
+function allLights() {
+  return `<details class="panel pad"><summary>All lights · adjust one channel across all six instruments</summary>${["Level", "Red", "Green", "Blue", "White"].map((n, k) => slider(-2, k, n, 0)).join("")}</details>`;
+}
+
+function say(t) {
+  clearTimeout(timer);
+  $("#notice").textContent = t;
+  timer = setTimeout(() => ($("#notice").textContent = ""), 2300);
+}
+function rgb(l, z, m = 1) {
+  let mix = [0, 0, 0];
+  for (let f of [l.fx[z], l.fx[z + 3]])
+    mix = mix.map((x, k) => x + ((f[k + 1] + f[4] * 0.85) * f[0]) / 100);
+  return `rgb(${mix.map((v) => Math.min(255, Math.round(((v * 1.7 * l.areas[z]) / 100) * m))).join(",")})`;
+}
+function dots(l) {
+  if (!l) return "<small>Sound only</small>";
+  return `<span class=dots>${zones.map((z, i) => `<i title="${z} · ${l.areas[i]}%" style="background:${rgb(l, i)}"></i>`).join("")}</span>`;
+}
+function scene(l, id, actual) {
+  let defs = "",
+    beams = "",
+    floor = "",
+    lamps = "",
+    m = actual ? masterLevel / 100 : 1;
+  zones.forEach((zone, i) => {
+    let x = 100 + i * 200,
+      k = id + i,
+      c = rgb(l, i, m);
+    defs += `<radialGradient id="pool${k}"><stop stop-color="${c}"/><stop offset=".55" stop-color="${c}" stop-opacity=".74"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`;
+    floor += `<ellipse cx="${x}" cy="119" rx="103" ry="31" fill="url(#pool${k})"/>`;
+    for (let j of [i + 3, i]) {
+      let side = j < 3 ? 1 : -1,
+        s = x + side * 54,
+        f = l.fx[j],
+        values = f.slice(1, 4).map((v) => v + 0.85 * f[4]),
+        peak = Math.max(...values),
+        power = (Math.min(1, peak / 100) * f[0] * l.areas[i] * m) / 10000;
+      let tint = "rgb(" + values.map((v) => Math.round((255 * v) / (peak || 1))).join(",") + ")",
+        g = "beam" + id + j;
+      defs += `<linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${tint}" stop-opacity=".89"/><stop offset=".78" stop-color="${tint}" stop-opacity=".34"/><stop offset="1" stop-color="${tint}" stop-opacity="0"/></linearGradient>`;
+      const angle = Math.atan2(s - x, 119 - 13),
+        deg = (angle * 180) / Math.PI;
+      const lens = (u) =>
+        [
+          s + u * Math.cos(angle) - 7 * Math.sin(angle),
+          13 + u * Math.sin(angle) + 7 * Math.cos(angle),
+        ].join(" ");
+      beams += `<path data-light="${j + 1}" d="M${lens(-9.6)} L${lens(9.6)} L${x + 66} 125 Q${x} 140 ${x - 66} 125Z" opacity="${power}" fill="url(#${g})" style="mix-blend-mode:screen"/>`;
+      lamps += `<g transform="translate(${s} 13)"><title>Light ${j + 1} · House ${side > 0 ? "Right" : "Left"} → ${zone}</title><g transform="rotate(${deg})"><rect x="-11" y="-8" width="22" height="14" rx="3" fill="#282f3b" stroke="#637083"/><rect x="-11" y="5" width="22" height="4" rx="2" fill="${tint}" opacity="${power}"/></g>${id === "now" && mode === "Design" ? `<text x="${side * 23}" y="5" fill="#bcc9da" font-size="13" text-anchor="middle">${j + 1}</text>` : ""}</g>`;
+    }
+  });
+  return `<svg role="img" aria-label="Two lights per area, from house left and house right" viewBox="0 0 600 155" preserveAspectRatio="none"><defs>${defs}</defs><path d="M38 89H562L610 155H-10Z" fill="#151924" stroke="#343b49"/><path d="M212 89l-12 66M388 89l12 66M0 143h600M25 106h550" stroke="#303542"/>${beams}${floor}${lamps}</svg>${dark && actual ? "<div class=overlay>BLACKOUT</div>" : ""}`;
+}
+function paint() {
+  let bo = $("#bo");
+  bo.textContent = dark ? "Restore lights" : "Blackout";
+  bo.classList.toggle("on", dark);
+  $("#mo").value = masterLevel + "%";
+  document.querySelectorAll("[data-stage]").forEach((el) => {
+    let id = el.dataset.stage,
+      l = id === "next" ? cues[next]?.look : id === "stored" ? cues[sel].look : stage;
+    el.innerHTML = l ? scene(l, id, id === "now") : "<small>No light change</small>";
+  });
+  document.querySelectorAll("[data-fx]").forEach((el) => {
+    let f = stage.fx[+el.dataset.fx];
+    el.style.background = `rgb(${f
+      .slice(1, 4)
+      .map((x) => Math.min(255, ((x + 0.85 * f[4]) * 2.55 * f[0]) / 100))
+      .join(",")})`;
+  });
+  if ($("#origin"))
+    $("#origin").textContent = temp ? "Manual preview" : live < 0 ? "Standby" : "Live · " + num(live);
+  if ($("#masterwarn"))
+    $("#masterwarn").textContent = dark ? "Blackout active" : masterLevel === 0 ? "Master at zero" : "";
+}
+function stageBox(id, big = false) {
+  return `<div class="stage ${big ? "big" : ""}" data-stage="${id}"></div>`;
+}
+function draw() {
+  let draft = dirty && $("#name") ? details() : null;
+  let oldID = $("#editor")?.dataset.id;
+  stopTest();
+  $("nav").innerHTML = ["Design", "Program", "Run Show"]
+    .map((m) => `<button class="${mode === m ? "active" : ""}" onclick="change('${m}')">${m}</button>`)
+    .join("");
+  $("main").innerHTML =
+    `<div class="row spread title"><div class="row wrap"><h2>${esc(S.show.name)}</h2><small>${cues.length} ${cues.length === 1 ? "cue" : "cues"}</small></div><span class=gold id=masterwarn></span>${mode === "Run Show" ? '<button class=mini onclick="topShow()">↶ Stand by cue 1</button>' : mode === "Program" ? `<button class=mini onclick="undo()" ${S.can_undo ? "" : "disabled"}>↶ Undo</button>` : "<span class=cap>Audience view</span>"}</div>` +
+    (mode === "Run Show" ? "" : shows()) +
+    (mode === "Run Show" ? run() : mode === "Design" ? design() : program());
+  if (draft && $("#editor") && oldID === cues[sel]?.id) fillDraft(draft);
+  else dirty = false;
+  syncLevels();
+  follow();
+  renderSnd();
+}
+function follow() {
+  let list = $(".list"),
+    el = $(".chosen") || $(".isnext") || $(".islive");
+  if (list && el)
+    list.scrollTop +=
+      el.getBoundingClientRect().top - list.getBoundingClientRect().top - list.clientHeight * 0.32;
+}
+function rows(edit = false) {
+  return `<div class=list>${cues.map((c, i) => `${edit ? '<div class="cueWrap">' : ""}<button class="cue ${edit ? (i === sel ? "chosen" : "") : i === next ? "isnext" : i === live ? "islive" : ""}" onclick="pick(${i})"><span class=num>${num(i)}</span>${edit ? "" : `<span class="cap ${i === next ? "gold" : "green"}">${i === next ? "Next" : i === live ? "Live" : ""}</span>`}<span><b>${esc(c.name || "Untitled")}</b><small>${esc(c.note)}</small></span>${edit ? "" : dots(c.look)}<small>${c.time ? c.time + "s" : "Snap"}</small>${edit ? "" : `<span class=sound>${soundLabel(c)}</span>`}</button>${edit ? `<button class=trash title="Delete cue ${num(i)}" aria-label="Delete cue ${num(i)} · ${esc(c.name)}" onclick="askDelete(${i})"><svg width="19" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg></button></div>` : ""}`).join("")}</div>`;
+}
+function run() {
+  let c = cues[next],
+    l = cues[live];
+  return `<div class=hero><section class="panel live"><div class=cap id=origin></div><h2>${temp ? "Stage override" : esc(l?.name || "Top of show")}</h2>${stageBox("now")}<small>${temp ? "GO returns to the cue list" : "Stage output · audience view"}</small></section><section class="panel next"><div class=cap>${c ? "Next · " + num(next) : "Complete"}</div><h2>${c ? esc(c.name) : "End of show"}</h2>${c ? `<p><b>GO ON &nbsp;</b>${esc(c.note || "Your call")}</p>${stageBox("next")}<div class="row spread"><span class=gold>${c.time ? c.time + "s fade" : "Snap"}</span><span class=sound>${soundLabel(c) || "No sound"}</span></div>` : "<p>Stand by cue 1 to rehearse again.</p>"}</section><div class="stack transport"><button class=go ${c ? "" : "disabled"} onclick="go()">GO <span>SPACE</span></button><button ${live > 0 ? "" : "disabled"} onclick="back()">◀ &nbsp; Back</button></div></div><div class="panel strip"><span class="green cap" id=fadeText>Ready</span><div class=meter><div id=progress></div></div><button onclick="stop()">Stop sound · Esc</button></div><section class=panel><div class="row spread listhead"><h3>Cue list</h3><small>Click a row to set NEXT</small></div>${rows()}</section>`;
+}
+window.addEventListener("keydown", (e) => {
+  if ($("#removeCue").open || $("#colors").open) return;
+  if (e.key === "Escape") stop();
+  if (
+    e.code === "Space" &&
+    mode === "Run Show" &&
+    !e.metaKey &&
+    !e.ctrlKey &&
+    !e.altKey &&
+    !e.target.matches("input,select,textarea") &&
+    !$("#app").hidden
+  ) {
+    e.preventDefault();
+    if (!e.repeat) go();
+  }
+});
+</script>
+<style>
+@container (min-width:490px) and (max-width:650px) {
+  main > .grid,
+  #desk > .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #desk .slide {
+    flex-wrap: wrap;
+  }
+  #desk .slide input {
+    order: 3;
+    flex-basis: 100%;
+  }
+  #desk .slide span {
+    flex: 1;
+  }
+}
+.previewpair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.previewpair .stage {
+  margin-top: 6px;
+}
+.previewpair svg {
+  height: 86px;
+}
+.previewpair button {
+  width: 100%;
+  margin-top: 8px;
+  font-size: 13px;
+}
+</style>
+<script>
+function slider(i, k, label, value, t = "var(--mint)") {
+  return `<label class=slide><span>${label}</span><input aria-label="${i === -2 ? "All lights" : i < 0 ? zones[k] : `Light ${i + 1}`} ${label}" data-slider="${i},${k}" type=range min=0 max=100 value=${value} style="--t:${t}" oninput="tweak(${i},${k},this)"><output>${value}%</output></label>`;
+}
+function fixture(i) {
+  let f = stage.fx[i];
+  return `<div class=fixture><div class="row spread"><b>Light ${i + 1}</b><button type=button class="sw colorDot" data-fx=${i} aria-label="Pick color for light ${i + 1}" title="Pick color for light ${i + 1}" onclick="openColor(${i})"></button></div><small>House ${i < 3 ? "Right" : "Left"}</small>${slider(i, 0, "Level", f[0])}<details><summary>Mix RGBW</summary>${["Red", "Green", "Blue", "White"].map((k, n) => slider(i, n + 1, k, f[n + 1], ["#ff8989", "#7bea99", "#7eaaff", "#eff7ff"][n])).join("")}</details></div>`;
+}
+function desk() {
+  return `${looks()}<div class=grid>${zones.map((n, i) => `<section class="panel zone"><h3>${n}</h3>${slider(-1, i, "Area", stage.areas[i], "#ffcc77")}${fixture(i)}${fixture(i + 3)}</section>`).join("")}</div><div class="aud cap">↑ &nbsp; Audience &nbsp; ↑</div>${allLights()}`;
+}
+function design() {
+  return `${stageBox("now", true)}<div class="row spread wrap editbar"><h3>Stage looks</h3><small>Area levels stay put when you change a preset.</small><button class=primary onclick="addCue()">＋ Record new cue</button></div><div id=desk>${desk()}</div>`;
+}
+function program() {
+  if (!cues.length)
+    return `<section class="panel pad stack"><h3>No cues yet</h3>${addOptions()}<button class=primary onclick="addCue()">＋ Record first cue from stage</button></section>`;
+  let c = cues[sel];
+  return `<div class=split><aside class=panel><div class="row spread listhead"><b>Cues</b><button class=mini onclick="addCue()">＋ From stage</button></div>${addOptions()}${rows(true)}</aside><section class=stack><div class="panel pad stack" id=editor data-id="${esc(c.id)}" oninput="dirty=true"><div class="row spread"><h3>Editing cue ${num(sel)}</h3><div class=row><button class=mini ${sel ? "" : "disabled"} onclick="move(-1)">↑ Up</button><button class=mini ${sel < cues.length - 1 ? "" : "disabled"} onclick="move(1)">↓ Down</button></div></div><div class=row><label class=field>Cue name<input maxlength=60 id=name value="${esc(c.name)}"></label><label class=field style="flex:0 0 87px">Fade (s)<input id=seconds type=number min=0 max=600 step=.01 value=${c.time}></label></div><label class=field>Go on · line or action<input id=note maxlength=200 value="${esc(c.note)}"></label><div class="row wrap"><label class=field>Sound<select id=sound onchange="stopTest()">${soundOptions(c)}</select></label><button style="align-self:end" onclick="saveDetails()">Save details</button></div>${soundControls(c)}<details><summary>Change cue lighting source</summary><div class="row wrap"><select id=source>${sources()}</select><button onclick="record($('#source').value)">Replace cue lighting</button></div></details></div><div class=previewpair><div><small>Stored · cue ${num(sel)}</small>${stageBox("stored")}<button ${c.look ? "" : "disabled"} onclick="preview()">Preview on stage</button></div><div><small>Stage · ${S.dry_run ? "practice" : "output"}</small>${stageBox("now")}<button class=primary onclick="record()">Record into ${num(sel)}</button></div></div><small>Save details and record lights separately. Master and blackout are never recorded.</small><div id=desk>${desk()}</div></section></div>`;
+}
+const hues = {
+  Red: [100, 0, 0],
+  Orange: [100, 33, 0],
+  Amber: [100, 64, 4],
+  Yellow: [100, 95, 0],
+  Green: [0, 95, 17],
+  Teal: [0, 84, 78],
+  Blue: [0, 23, 100],
+  Purple: [58, 0, 100],
+  Pink: [100, 12, 52],
+  White: [100, 100, 100],
+};
+let picked, original, priorManual, hueDeg, sat, val, changed;
+const pctColor = (v) => "rgb(" + v.map((a) => a + "%").join(",") + ")";
+$("#palette").innerHTML = Object.entries(hues)
+  .map(
+    ([n, v]) =>
+      `<button onclick="chooseRGB(hues['${n}'])"><i style="background:${pctColor(v)}"></i>${n}</button>`,
+  )
+  .join("");
+function openColor(i) {
+  picked = i;
+  original = stage.fx[i].slice();
+  priorManual = temp;
+  changed = false;
+  $("#pickTitle").textContent = `Light ${i + 1} · Pick a color`;
+  chooseRGB(original.slice(1, 4), false);
+  $("#colors").showModal();
+}
+function chooseRGB(v, apply = true) {
+  let [r, g, b] = v,
+    hi = Math.max(...v),
+    lo = Math.min(...v),
+    d = hi - lo;
+  hueDeg = d
+    ? ((hi === r ? (g - b) / d : hi === g ? 2 + (b - r) / d : 4 + (r - g) / d) * 60 + 360) % 360
+    : 0;
+  sat = hi ? d / hi : 0;
+  val = hi / 100;
+  showColor(v, apply);
+}
+function mixHSV() {
+  let f = (n) => {
+    let k = (n + hueDeg / 60) % 6;
+    return Math.round(100 * val * (1 - sat * Math.max(0, Math.min(k, 4 - k, 1))));
+  };
+  showColor([f(5), f(3), f(1)], true);
+}
+function syncFixture() {
+  let f = stage.fx[picked];
+  document
+    .querySelector(`[data-fx="${picked}"]`)
+    .closest(".fixture")
+    .querySelectorAll("input")
+    .forEach((el, k) => {
+      el.value = f[k];
+      el.nextElementSibling.value = f[k] + "%";
+    });
+  paint();
+}
+function showColor(v, apply) {
+  if (apply) {
+    changed = true;
+    temp = true;
+    stage.fx[picked] = [original[0], ...v, 0];
+    syncFixture();
+  }
+  let w = stage.fx[picked][4];
+  $("#field").style.backgroundColor = `hsl(${hueDeg} 100% 50%)`;
+  $("#point").style.left = sat * 100 + "%";
+  $("#point").style.top = (1 - val) * 100 + "%";
+  $("#hue").value = hueDeg;
+  $("#sample").style.background = pctColor(v.map((a) => Math.min(100, a + 0.85 * w)));
+  $("#mixRead").innerHTML = [...v, w]
+    .map((a, k) => `<span>${["Red", "Green", "Blue", "White"][k]} ${a}%</span>`)
+    .join("");
+  document
+    .querySelectorAll("#palette button")
+    .forEach((b) =>
+      b.setAttribute("aria-pressed", String(!w && hues[b.textContent].every((a, i) => a === v[i]))),
+    );
+}
+const clamp = (a) => Math.max(0, Math.min(1, a));
+function shade(e) {
+  let r = $("#field").getBoundingClientRect();
+  sat = clamp((e.clientX - r.left) / r.width);
+  val = 1 - clamp((e.clientY - r.top) / r.height);
+  mixHSV();
+}
+$("#field").onpointerdown = (e) => {
+  if (e.button !== 0) return;
+  e.currentTarget.setPointerCapture(e.pointerId);
+  shade(e);
+};
+$("#field").onpointermove = (e) => {
+  if (e.currentTarget.hasPointerCapture(e.pointerId)) shade(e);
+};
+$("#field").onkeydown = (e) => {
+  if (!e.key.startsWith("Arrow")) return;
+  e.preventDefault();
+  let d = e.shiftKey ? 0.1 : 0.01;
+  sat = clamp(sat + d * ((e.key === "ArrowRight") - (e.key === "ArrowLeft")));
+  val = clamp(val + d * ((e.key === "ArrowUp") - (e.key === "ArrowDown")));
+  mixHSV();
+};
+function closeColor(keep) {
+  if (!keep) {
+    stage.fx[picked] = original;
+    temp = priorManual;
+    syncFixture();
+  }
+  $("#colors").close();
+  if (keep && changed)
+    post("color", { light: picked, rgb: stage.fx[picked].slice(1, 4).map(byte) }).then((s) => {
+      if (s && mode === "Program") say("Stage updated · Record to save into a cue");
+    });
+}
+$("#colors").oncancel = (e) => {
+  e.preventDefault();
+  closeColor(false);
+};
+/* ---- sound playback (plays in this browser window) ---- */
+const playing = [],
+  preload = {};
+// sounds are files inside the current show's folder, e.g. "sfx/thunder.mp3"
+const sndURL = (n) =>
+  "/sounds/" + encodeURIComponent(S.show.id) + "/" + n.split("/").map(encodeURIComponent).join("/");
+function warm() {
+  // pre-load the standby cue's sound so GO is instant
+  const c = nextCue();
+  if (!c || !c.sound || !S.sounds.includes(c.sound)) return;
+  const u = sndURL(c.sound);
+  if (preload[u]) return;
+  const a = new Audio();
+  a.preload = "auto";
+  a.src = u;
+  a.load();
+  preload[u] = a;
+}
+function getAudio(n) {
+  const u = sndURL(n),
+    a = preload[u];
+  delete preload[u];
+  return a && a.paused && a.currentTime === 0 ? a : new Audio(u);
+}
+function dropP(p) {
+  const i = playing.indexOf(p);
+  if (i >= 0) playing.splice(i, 1);
+  renderSnd();
+}
+function fadeOut(p, secs) {
+  if (p.fading) return;
+  p.fading = true;
+  const a = p.a,
+    v0 = a.volume,
+    t0 = Date.now(),
+    ms = Math.max(50, secs * 1000);
+  (function tick() {
+    const k = Math.min(1, (Date.now() - t0) / ms);
+    a.volume = Math.max(0, v0 * (1 - k));
+    if (k < 1) setTimeout(tick, 30);
+    else {
+      a.pause();
+      dropP(p);
+    }
+  })();
+}
+function stopAll(secs) {
+  playing.slice().forEach((p) => fadeOut(p, secs));
+}
+function playCue(c) {
+  if (c.stop_others) stopAll(Math.max(0.3, c.fade));
+  if (!c.sound) return;
+  if (!S.sounds.includes(c.sound)) {
+    flash("Sound file missing: " + c.sound);
+    return;
+  }
+  const a = getAudio(c.sound);
+  a.loop = !!c.loop;
+  a.volume = Math.max(0, Math.min(1, c.volume / 100));
+  const p = { a, name: c.sound.split("/").pop() };
+  playing.push(p);
+  a.onended = () => dropP(p);
+  const pr = a.play();
+  if (pr && pr.catch)
+    pr.catch((e) => {
+      dropP(p);
+      flash("Couldn't play " + c.sound + " – " + (e.message || e));
+    });
+  renderSnd();
+}
+const mmss = (t) =>
+  isFinite(t) ? Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0") : "–";
+function renderSnd() {
+  const bar = $("#sndbar");
+  bar.innerHTML = "";
+  playing.forEach((p) => {
+    const b = document.createElement("button");
+    b.className = "chip";
+    b.title = "Tap to fade out";
+    b.textContent = `♪ ${p.name} ${mmss(p.a.currentTime)}/${mmss(p.a.duration)}${p.a.loop ? " ⟳" : ""} ■`;
+    b.onclick = () => fadeOut(p, 1);
+    bar.appendChild(b);
+  });
+  if (playing.length > 1) {
+    const b = document.createElement("button");
+    b.className = "chip all";
+    b.textContent = "■ Stop all sound (Esc)";
+    b.onclick = () => stopAll(0.5);
+    bar.appendChild(b);
+  }
+}
+setInterval(() => {
+  if (playing.length) renderSnd();
+}, 500);
+let testA = null;
+function stopTest() {
+  if (testA) {
+    testA.pause();
+    testA = null;
+  }
+  const b = $("#ed_play");
+  if (b) b.textContent = "▶ Test";
+}
+function testSound(n, vol) {
+  if (!n) return flash("Pick a sound first");
+  testA = new Audio(sndURL(n));
+  testA.volume = vol / 100;
+  testA.onended = stopTest;
+  testA.play().catch((e) => {
+    flash("Couldn't play " + n + " – " + (e.message || e));
+    stopTest();
+  });
+  $("#ed_play").textContent = "■ Stop";
+}
+poll();
+</script></html>

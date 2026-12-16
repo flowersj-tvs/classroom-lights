@@ -43,40 +43,30 @@ Click the Dock icon, then **Classroom Lights → Quit** (or press `Command-Q`). 
 
 Closing the browser tab does **not** stop the lights.
 
-## Using the controls
+## Using the console
 
-- **Looks** — one-tap presets: Warm Wash, Cool Wash, Complementary Cross (House Right warm / House Left cool, blending toward white where beams overlap), Complementary Cross (flipped), Full White, and Blackout. Enable **Fade looks** to glide over 1.5 seconds.
-- **Stage areas** — Stage Right / Center / Stage Left sliders adapt each area by scaling the two fixtures aimed there. Slider positions persist when you pick a look, so check them if an area looks dark.
-- **Save your own look** — set the lights, type a name, and tap **Save current as look**. Saved looks appear as purple buttons; tap the X to delete one.
-- **Grand master** — scales all fixtures together.
-- **Blackout** — top-right button; tap again to restore.
-- **All lights** — adjust one color or dimmer value across all six fixtures.
-- **Light 1–6 cards** — grouped by House Right and House Left for fine-tuning individual fixtures. The dimmer must be up to see color.
+Keep `console.html` beside `lights.py`. The app serves it locally; no build or internet connection is required. Quit and reopen the app between sessions after installing an update, then refresh the browser. Quitting fades the lights to black.
 
-## Running a show
+### Design
 
-The **Show (cue list)** section sits at the top of the page. **GO** and **Back** stay visible in the top bar.
+- The stage is drawn from the audience: Stage Right (lights 1 and 4), Center (2 and 5), Stage Left (3 and 6). Each beam shows its instrument’s color. Floor pools approximate overlap, not measured light levels.
+- Tap a look, such as **Complementary Cross**, to send it to the stage. **Fade looks** uses 1.5 seconds. Area levels scale both instruments and stay put across looks. **Save look** stores the six instruments, not the area controls. Use × to remove a saved look.
+- Click an instrument’s colored dot. Pick a named color or adjust the hue and shade. **Use color** applies RGB, sets the white channel to zero and leaves the dimmer alone. Cancel or Escape discards the preview. Expand **Mix RGBW** for individual channels, or **All lights** to change one channel across the rig. Sliders change output immediately.
+- **Master** scales the stage. **Blackout** toggles off and back on. The **All lights out** look instead sets the instruments to zero; recall another look to bring them back.
+- **Manage shows** on Design and Program lets you select, create, rename or archive a show.
 
-### Building a cue list
+### Program
 
-1. Set the lights how you want them.
-2. Optionally enter a cue name and tap **+ Add cue**. The adjacent menu lets you record what's on stage now, copy a saved look, or create a sound-only cue. New cues go at the end or right after the live cue.
-3. In the cue editor, set the fade time (new cues default to 3 seconds; `0` = snap), notes, and optional sound.
-4. Use ▲ ▼ to reorder, ✎ Edit to reopen, and ✕ to delete.
+1. Use **Record new cue** in Design or **From stage** in Program. **More cue options** can copy a look, make a sound-only cue, or insert after the live cue.
+2. Select a cue to edit it without firing it. Enter a name, trigger line, fade time (3 seconds by default, 0 for snap), and optional sound. Click **Save details**.
+3. **Preview on stage** sends the stored lights to the real rig without playing sound. Change the lights and choose **Record into** to replace the cue’s lighting. Saving details and recording lights are separate. A recorded cue stores all six instruments and area levels, not Master or Blackout.
+4. Use Up/Down to reorder. The trashcan asks for confirmation. **Undo** restores recent cue edits, not stage output. The undo history is shared across tabs and clears on a show change, show management operation or app restart.
 
-Notes:
+### Run Show
 
-- A cue stores all six light levels **and** the Stage area sliders, so GO reproduces exactly what you recorded.
-- Grand master and Blackout are live controls and are **not** saved in cues. GO clears Blackout unless the cue is sound-only.
-- To change a cue's lights, set the stage, open the cue editor, and choose **Change the lights to… → What's on stage now**. **Show on stage** loads a cue's lighting state so you can adjust it.
-
-### During the show
-
-- **GO** (or `Space`) runs the cue marked **NEXT** (yellow). The cue currently on stage is **LIVE** (green).
-- Tap any cue to make it NEXT, then press GO. **Back to top** stands by Cue 1.
-- **Back** steps back one cue using lights only, a 1-second fade, and no sound.
-- `Space` is ignored while typing in a text box.
-- Choose a show from the **Show:** menu. The app remembers the last show used, and opening a show starts at Cue 1.
+- **GO** or Space fires **NEXT** (yellow). **LIVE** is green. Space only fires cues in Run Show. Lighting cues release blackout; sound-only cues leave the lights unchanged.
+- Click a row to set NEXT without firing. **Stand by cue 1** resets playback position without changing stage output. The cue list follows NEXT.
+- **Back** steps back one cue with a one-second lighting fade and no sound. Escape fades out playing audio.
 
 ## Show folders
 
@@ -101,7 +91,7 @@ shows/
 
 ## Sound cues
 
-- The cue editor's Sound menu lists audio files inside the current show's folder and subfolders. **Add a sound file…** copies a file into the show's `sound/` folder (MP3, M4A, and WAV work best).
+- The cue editor's Sound menu lists audio files inside the current show's folder and subfolders. The file picker under **Sound controls** copies a file into the show's `sound/` folder (MP3, M4A, and WAV work best).
 - Each cue supports volume, looping (useful for rain or crowd noise), and fading out sounds that are already playing. The fade uses the cue's fade time.
 - **▶ Test** previews a sound without running the cue.
 - Playing sounds appear at the top of the page; tap one to fade it out. Press `Esc` to fade out all sound.
