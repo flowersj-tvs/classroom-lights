@@ -4,6 +4,12 @@ A simple browser-based lighting controller for a six-fixture **Blizzard LB-Par Q
 
 The app runs locally on a Mac, serves a control page at `http://localhost:8765`, and talks to the lights over DMX.
 
+## A first look
+
+[Design](#design) a look, [Program](#program) the moment it changes, then [Run Show](#run-show) from the cue list. These screenshots come from the running app in practice mode, using a fictional show called *The Attic*.
+
+![Run Show with cue 04, A letter, live and cue 05, Storm rolls in, standing by. The operator presses GO on “Did you hear that?”](docs/screenshots/run-show.png)
+
 ## Requirements
 
 - macOS
@@ -31,10 +37,12 @@ The app runs locally on a Mac, serves a control page at `http://localhost:8765`,
 
 ## Starting the app
 
-Double-click **Classroom Lights** in this folder. Your browser opens to http://localhost:8765 and the app appears in the Dock while running.
+Double-click **Classroom Lights.app** in this folder. It starts the local server, waits for the console to respond, then opens [http://localhost:8765/](http://localhost:8765/) in your Mac’s default browser. You don’t need to start Terminal or type the address.
+
+**Closed the tab?** Click the Classroom Lights icon in the Dock to reopen the console. This doesn’t restart the server or reset the show.
 
 - Keep the app in this folder. Dragging it to the Dock creates a shortcut; the app itself stays here.
-- If the browser doesn't open automatically, visit http://localhost:8765 or click the Dock icon.
+- If the browser doesn’t appear, check for a new tab in your default browser. Try [opening the console directly](http://localhost:8765/). If that fails too, check `lights.log` beside the app.
 - Some managed Macs block `Terminal`, which prevents `.command` files from running. `Start Lights.command` is included for Macs that allow it, but the app doesn't need Terminal.
 
 ### Stopping
@@ -49,13 +57,27 @@ Keep `console.html` beside `lights.py`. The app serves it locally; no build or i
 
 ### Design
 
+![Complementary Cross: a blue beam and a warm beam meet in each of three acting areas.](docs/screenshots/design.png)
+
+Try **Complementary Cross**, then lower Light 1. Watch the warm beam fade on Stage Right while Light 4 stays blue.
+
 - The stage is drawn from the audience: Stage Right (lights 1 and 4), Center (2 and 5), Stage Left (3 and 6). Each beam shows its instrument’s color. Floor pools approximate overlap, not measured light levels.
 - Tap a look, such as **Complementary Cross**, to send it to the stage. **Fade looks** uses 1.5 seconds. Area levels scale both instruments and stay put across looks. **Save look** stores the six instruments, not the area controls. Use × to remove a saved look.
 - Click an instrument’s colored dot. Pick a named color or adjust the hue and shade. **Use color** applies RGB, sets the white channel to zero and leaves the dimmer alone. Cancel or Escape discards the preview. Expand **Mix RGBW** for individual channels, or **All lights** to change one channel across the rig. Sliders change output immediately.
 - **Master** scales the stage. **Blackout** toggles off and back on. The **All lights out** look instead sets the instruments to zero; recall another look to bring them back.
 - **Manage shows** on Design and Program lets you select, create, rename or archive a show.
 
+#### Picking a color
+
+![Light 1’s color picker previewing Purple, with red at 58%, green at 0%, blue at 100% and white at 0%.](docs/screenshots/color-picker.png)
+
+Choose **Purple**, then look at the percentages. What would happen if you raised red? Choose **Use color** and expand **Mix RGBW** to try it.
+
 ### Program
+
+![Editing cue 05, Storm rolls in. The stored look is blue, while the stage still shows complementary cross-lighting.](docs/screenshots/program.png)
+
+The left preview shows what the cue remembers. The right preview shows what’s on stage. **Preview on stage** sends the left look to the stage; **Record into** saves the right look in the cue.
 
 1. Use **Record new cue** in Design or **From stage** in Program. **More cue options** can copy a look, make a sound-only cue, or insert after the live cue.
 2. Select a cue to edit it without firing it. Enter a name, trigger line, fade time (3 seconds by default, 0 for snap), and optional sound. Click **Save details**.
@@ -63,6 +85,8 @@ Keep `console.html` beside `lights.py`. The app serves it locally; no build or i
 4. Use Up/Down to reorder. The trashcan asks for confirmation. **Undo** restores recent cue edits, not stage output. The undo history is shared across tabs and clears on a show change, show management operation or app restart.
 
 ### Run Show
+
+[See the Run Show screen](#a-first-look). Read the yellow card before pressing GO: it shows the upcoming look, the trigger line or action, and the fade time.
 
 - **GO** or Space fires **NEXT** (yellow). **LIVE** is green. Space only fires cues in Run Show. Lighting cues release blackout; sound-only cues leave the lights unchanged.
 - Click a row to set NEXT without firing. **Stand by cue 1** resets playback position without changing stage output. The cue list follows NEXT.
